@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 200 200">
+  <g transform="translate(0 10)">
+    <path fill="#B9EBA5" stroke="#174E3D" stroke-width="4" stroke-linejoin="round" d="M59,100 Q27,121 24,98 Q23,86 46,79 Z" />
+    <path fill="#B9EBA5" stroke="#174E3D" stroke-width="4" stroke-linejoin="round" d="M132,100 Q158,98 168,68 Q173,52 159,49 Q147,47 143,64 L121,79 Z" />
+    <path fill="none" stroke="#83B771" stroke-width="3" stroke-linecap="round" d="M171,42 L178,35 M176,54 L185,52 M162,33 L163,24" />
+    <path fill="#B9EBA5" stroke="#174E3D" stroke-width="4" d="M58,146 A19,9 0,1 0,96 146 A19,9 0,1 0,58 146 M104,146 A19,9 0,1 0,142 146 A19,9 0,1 0,104 146" />
+    <path fill="#B9EBA5" stroke="#174E3D" stroke-width="4" d="M98,32 H102 Q144,32 144,74 V102 Q144,144 102,144 H98 Q56,144 56,102 V74 Q56,32 98,32 Z" />
+    <path fill="#FAFBF5" d="M65,80 A35,31 0,1 0,135 80 A35,31 0,1 0,65 80" />
+    <path fill="none" stroke="#174E3D" stroke-width="4" stroke-linecap="round" d="M76,74 Q83,64 90,74 M110,74 Q117,64 124,74" />
+    <path fill="#174E3D" d="M89,87 Q100,104 111,87 Z" />
+    <path fill="#F4DFAC" d="M66,90 A7,7 0,1 0,80 90 A7,7 0,1 0,66 90 M120,90 A7,7 0,1 0,134 90 A7,7 0,1 0,120 90" />
+  </g>
+</svg>

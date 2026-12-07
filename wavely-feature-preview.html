@@ -1,0 +1,49 @@
+﻿<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+*{box-sizing:border-box}body{margin:0;background:#F5F7ED;color:#174E3D;font:14px Inter,Arial,sans-serif;padding:32px 14px 16px}h1{font-size:24px;margin:8px 0}h2{font-size:19px;margin:16px 0 10px}p{margin:8px 0;line-height:1.5}small{color:#526D60}button,input,select,textarea{font:inherit;border:0;border-radius:12px;padding:12px;width:100%;margin:5px 0}button{background:#174E3D;color:white}button:disabled{opacity:.65}input,select,textarea{background:white;color:#174E3D}textarea{height:85px;resize:none}.banner{background:#174E3D;color:white;padding:18px;border-radius:20px}.banner small{color:#D5EBC7}.progress{height:7px;background:#D5EBC7;border-radius:9px;margin:14px 0}.lesson{display:flex;align-items:center;gap:8px;margin:10px 0}.number{border-radius:50%;background:#DDE2D9;padding:6px;font-size:10px}.card{background:white;border:1px solid #E1E5DE;border-radius:16px;padding:10px;display:flex;align-items:center;gap:10px;flex:1}.emoji{padding:10px;border-radius:10px;font-size:20px}.info{flex:1}.row{display:flex;gap:6px;align-items:center}.row>*{flex:1}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.category{border-radius:18px;padding:12px;min-height:100px;display:flex;flex-direction:column;gap:6px}.category strong{font-size:24px}.scanner{background:#102820;border-radius:20px;padding:12px;color:#B9EBA5;text-align:center}.scanner small{color:#B9EBA5}.frame{height:210px;position:relative;border:2px solid #B9EBA5;border-radius:20px;margin:12px 0;overflow:hidden;display:grid;place-items:center}.frame svg{width:75%;height:90%}.line{position:absolute;left:0;right:0;height:2px;background:#B9EBA5;box-shadow:0 0 12px #B9EBA5;animation:scan 4s infinite alternate ease-in-out}@keyframes scan{from{top:5%}to{top:95%}}@media(prefers-reduced-motion:reduce){.line{animation:none;top:50%}}.track{background:#203D32;padding:8px 2px;border-radius:8px;font-size:11px}.panel{background:white;border-radius:16px;padding:12px;margin-top:12px}.panel button{font-size:11px}.note{font-size:10px;color:#526D60;text-align:center;margin-top:16px}.video{height:155px;background:#102820;border-radius:15px;display:grid;place-items:center;color:#D5EBC7;margin:10px 0}.tabs{background:#E4EDE1;border-radius:14px;padding:4px}.tabs span{text-align:center;padding:10px;font-size:12px}.tabs span:first-child{background:#174E3D;color:white;border-radius:10px}::-webkit-scrollbar{width:0}
+</style><body><main id="app"></main><script>
+const app=document.querySelector('#app');const mode=new URLSearchParams(location.search).get('screen');const btn=t=>`<button disabled>${t}</button>`;const langs=['English','Hindi','Hinglish','Gujarati','Marathi','Bengali','Punjabi','Tamil','Telugu','Urdu','Kannada','Malayalam'];const palette=['#D5EBC7','#F4DFAC','#E9DFF2','#D9EDF4','#F7DFE5','#D0EFE4'];
+if(mode==='scan')app.innerHTML=`<small>AI COMMUNICATION</small><div class="scan-heading"><h1>Smart Scan</h1><span>AI Scanner</span></div><iframe
+    class="approved-scanner"
+    src="smart-scanner.html"
+    title="Smart Scan Demo">
+</iframe><div class="panel"><small>LIVE TRANSLATION</small><h2>ISL → English</h2><p>Waiting for signs...</p><small>Recognition not connected yet</small><div class="row">${btn('Speak')}${btn('Copy')}${btn('Clear')}</div></div><div class="panel"><b>⇄ Text &amp; Voice to Sign</b><p>Communicate the other way</p></div>`;
+if(mode==='learn'){const names=['Hello','Thank You','Good Morning','Goodbye','Please','Welcome'];const icons=['👋','🙏','☀️','🤚','🤝','💚'];const colors=['#DCECD5','#F3E3D2','#F6EDCD','#DDE8F2','#EAE2F2','#D9EBE5'];app.innerHTML=`<h1>← Learn ISL</h1><div class="banner"><small>UNIT 01</small><h1>Welcome</h1><small>Your journey beyond words.</small><div class="progress"></div>0 of 6 lessons completed</div><h2>Your lessons</h2>`+names.map((n,i)=>`<div class="lesson"><span class="number">${i+1}</span><div class="card"><span class="emoji" style="background:${colors[i]}">${icons[i]}</span><div class="info"><b>${n}</b><br><small>Lesson ${i+1} | +5 XP</small></div>${i?'🔒':'▶'}</div></div>`).join('')+btn('Unit Challenge +20 XP')+btn('Next Unit');}
+if(mode==='translate')app.innerHTML=`<p>‹ Back</p>${btn('Translation History')}<h1>Text &amp; Voice to Sign</h1><p>Explore Indian Sign Language</p><p>Select Language</p><select aria-label="Select Language">${langs.map(l=>`<option>${l}</option>`).join('')}</select><textarea placeholder="Enter your message..."></textarea>${btn('Tap to Speak')}${btn('Translate to Sign')}<div class="video">Video playback area</div><p>Enter text to begin</p><div class="row">${['Prev','Play','Pause','Next'].map(btn).join('')}</div>${btn('Replay')}${btn('Clear')}<small>Vocabulary demonstration - not full ISL grammar. Videos pending verification.</small>`;
+if(mode==='live')app.innerHTML=`${btn('Back')}<h1>Live Communication</h1><p>Connect two devices using a private room code.</p>${btn('Create Room')}<p style="text-align:center">OR</p><input placeholder="Enter room code" maxlength="12" aria-label="Room code">${btn('Join Room')}<p>Ready to connect</p>`;
+if(mode==='signs'){const names=['Alphabet','Questions','Conversation','Actions','Family','Deaf','Numbers','Colors','Relationships','Week','Feelings','Kids','Clothes','Nature','Kitchen','House','Time','Furniture','People','Months'];const icons=['Aa','?','💬','🏃','🏠','🦻','123','🎨','♡','📅','😊','🧒','👕','🌿','🍳','🏡','⏰','🪑','👥','🗓'];app.innerHTML=`<small>EXPLORE SIGN LANGUAGE</small><h1>Sign library</h1><p>Discover a new way to communicate.</p><input id="search" placeholder="Search signs or categories..." aria-label="Search categories"><div class="row tabs"><span>Public</span><span>My collections</span></div><p id="count"></p><div class="grid" id="grid"></div>`;const render=()=>{const q=document.querySelector('#search').value.toLowerCase();const ids=names.map((_,i)=>i).filter(i=>names[i].toLowerCase().includes(q));document.querySelector('#count').textContent=ids.length+' categories';document.querySelector('#grid').innerHTML=ids.map(i=>`<div class="category" style="background:${palette[i%6]}"><small>${String(i+1).padStart(2,'0')}</small><strong>${icons[i]}</strong><b>${names[i]}</b></div>`).join('')};document.querySelector('#search').oninput=render;render();}
+app.insertAdjacentHTML('beforeend','<p class="note">Website UI preview · Android features are not connected</p>');</script><style>
+.approved-scanner {
+    display: block;
+    width: 100%;
+    height: 360px;
+    border: none;
+    border-radius: 20px;
+    background: #050e1c;
+    overflow: hidden;
+    filter: none !important;
+}
+</style>
+<style>
+.scan-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.scan-heading span {
+    font-family: "Comic Sans MS", cursive;
+    font-size: 11px;
+    font-weight: 600;
+    color: #526D60;
+}
+
+.approved-scanner {
+    height: 350px !important;
+    background: #F5F7ED !important;
+    border-radius: 0 !important;
+}
+</style>
+</body></html>
+
+

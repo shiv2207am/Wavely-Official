@@ -1,0 +1,353 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: transparent;
+    font-family: Arial, sans-serif;
+}
+
+.scanner {
+    width: 100%;
+    background: #050e1c;
+    border: 1px solid #234460;
+    border-radius: 24px;
+    padding: 15px;
+    color: #9adfff;
+}
+
+.top, .status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #102337;
+    border: 1px solid #1b3852;
+    border-radius: 8px;
+    padding: 13px 10px;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: #40cfff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #00aaff;
+    margin-right: 5px;
+}
+
+.field {
+    position: relative;
+    height: 310px;
+    margin: 14px 0;
+    background:
+        radial-gradient(circle,#31658a80 1px,transparent 1px) 0 0/17px 17px,
+        radial-gradient(ellipse,#0b2844,#050e1c 80%);
+    display: grid;
+    place-items: center;
+}
+
+.frame {
+    position: relative;
+    width: 86%;
+    height: 88%;
+    border: 1px dashed #245a80;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.frame b {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    border-color: #50d8ff;
+    border-style: solid;
+    filter: drop-shadow(0 0 5px #009dff);
+    z-index: 2;
+}
+
+.tl {
+    top: 0; left: 0;
+    border-width: 3px 0 0 3px;
+    border-top-left-radius: 10px;
+}
+
+.tr {
+    top: 0; right: 0;
+    border-width: 3px 3px 0 0;
+    border-top-right-radius: 10px;
+}
+
+.bl {
+    bottom: 0; left: 0;
+    border-width: 0 0 3px 3px;
+    border-bottom-left-radius: 10px;
+}
+
+.br {
+    bottom: 0; right: 0;
+    border-width: 0 3px 3px 0;
+    border-bottom-right-radius: 10px;
+}
+
+.target {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    border: 1px dashed #36759b;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    color: #548db0;
+    font-size: 23px;
+}
+
+.laser {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 45px;
+    background: linear-gradient(
+        180deg,transparent,#008cff38
+    );
+    border-bottom: 2px solid #6de5ff;
+    box-shadow: 0 8px 22px #009dff40;
+    animation: sweep 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes sweep {
+    from { top: -45px; }
+    to { top: calc(100% - 3px); }
+}
+
+.status {
+    font-size: 11px;
+    letter-spacing: 0;
+    justify-content: flex-start;
+}
+
+.status span:last-child {
+    margin-left: auto;
+    font-size: 8px;
+    color: #6596b7;
+}
+
+.track {
+    height: 3px;
+    background: #16354d;
+    margin: 18px 35px 12px;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.track div {
+    width: 35%;
+    height: 100%;
+    background: #38bdf8;
+    animation: progress 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes progress {
+    from { transform: translateX(0); }
+    to { transform: translateX(185%); }
+}
+
+.foot {
+    text-align: center;
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: #6295b6;
+    padding-bottom: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .laser, .track div { animation: none; }
+}
+</style>
+<style>
+html, body {
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    padding: 10px;
+    background: #F5F7ED;
+}
+
+.scanner {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.field {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+}
+
+.top, .status, .track, .foot {
+    flex-shrink: 0;
+}
+</style>
+<style>
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0 !important;
+    overflow: hidden;
+    background: #050e1c !important;
+}
+
+.scanner {
+    width: 100%;
+    height: 100%;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    border: none;
+    border-radius: 20px;
+}
+
+.field {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+}
+
+.top, .status, .track, .foot {
+    flex-shrink: 0;
+}
+
+.top {
+    font-size: 9px;
+    letter-spacing: .5px;
+}
+
+.top span {
+    white-space: nowrap;
+}
+</style>
+<style>
+.field {
+    flex: none !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1;
+    margin: 10px 0 !important;
+}
+
+.frame {
+    width: 90% !important;
+    height: 90% !important;
+}
+
+.scanner {
+    justify-content: center;
+}
+</style>
+<style>
+body {
+    background: #F5F7ED !important;
+}
+
+.scanner {
+    background: #F5F7ED !important;
+    padding: 0 !important;
+    border: none !important;
+    justify-content: flex-start !important;
+}
+
+.top {
+    display: none !important;
+}
+
+.field {
+    width: 100% !important;
+    aspect-ratio: 1 / 1 !important;
+    height: auto !important;
+    flex: none !important;
+    border-radius: 18px;
+    margin: 0 0 12px !important;
+    overflow: hidden;
+}
+
+.status {
+    background: #E5EDDF !important;
+    border: 1px solid #D5E3D0 !important;
+    color: #174E3D !important;
+    border-radius: 10px;
+}
+
+.status .dot {
+    background: #174E3D !important;
+    box-shadow: none !important;
+}
+
+.status span:last-child {
+    color: #526D60 !important;
+}
+
+.track {
+    background: #D5EBC7 !important;
+    margin: 12px 35px 10px !important;
+}
+
+.foot {
+    color: #526D60 !important;
+    font-size: 7px !important;
+}
+</style>
+</head>
+<body>
+
+<div class="scanner">
+
+    <div class="top">
+        <span><i class="dot"></i> SMART SCAN</span>
+        <span>AI SCANNER</span>
+    </div>
+
+    <div class="field">
+        <div class="frame">
+            <b class="tl"></b>
+            <b class="tr"></b>
+            <b class="bl"></b>
+            <b class="br"></b>
+            <div class="target">+</div>
+            <div class="laser"></div>
+        </div>
+    </div>
+
+    <div class="status">
+        <i class="dot"></i>
+        Ready to Scan
+        <span>STANDBY</span>
+    </div>
+
+    <div class="track"><div></div></div>
+
+    <div class="foot">
+        GESTURE RECOGNITION &middot; DEMO
+    </div>
+
+</div>
+
+</body>
+</html>
+
+
+
+
