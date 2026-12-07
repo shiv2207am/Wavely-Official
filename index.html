@@ -18,6 +18,219 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style id="wavely-download-style">
+
+.wavely-available {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: left;
+    transition: transform .25s, box-shadow .25s;
+}
+
+.wavely-available:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px #0003;
+}
+
+.wavely-available strong::after {
+    content: " \2197";
+}
+
+.download-content .btn-primary {
+    background: #D9FA80 !important;
+    color: #174E3D !important;
+    border-radius: 50px;
+    padding: 16px 30px;
+    font-weight: 700;
+}
+
+#wavelyDownloadModal {
+    border: 0;
+    padding: 0;
+    border-radius: 28px;
+    width: min(460px, 92vw);
+    max-height: 90dvh;
+    overflow-y: auto;
+    background: #F5F7ED;
+    color: #174E3D;
+    box-shadow: 0 30px 100px #0005;
+    margin: auto;
+}
+
+#wavelyDownloadModal[open] {
+    animation: wavelyPop .3s ease;
+}
+
+#wavelyDownloadModal::backdrop {
+    background: rgba(10,35,27,.72);
+    backdrop-filter: blur(7px);
+}
+
+@keyframes wavelyPop {
+    from {opacity:0; transform:translateY(20px) scale(.96);}
+    to {opacity:1; transform:translateY(0) scale(1);}
+}
+
+.wd-inner {
+    padding: 30px;
+    position: relative;
+    font-family: inherit;
+}
+
+.wd-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: #E2EBDD;
+    color: #174E3D;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.wd-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+}
+
+.wd-brand {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.wd-logo {
+    width: 86px;
+    height: 86px;
+    padding: 10px;
+    background: #174E3D;
+    border-radius: 24px;
+    object-fit: contain;
+}
+
+.wd-brand h2 {
+    font-size: 32px;
+    margin: 0;
+    color: #174E3D;
+    line-height: 1.2;
+}
+
+.wd-brand p {
+    font-size: 12px;
+    margin: 6px 0;
+    color: #587267;
+}
+
+.wd-badge {
+    display: inline-block;
+    background: #D9FA80;
+    padding: 5px 12px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.wd-stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    background: #E7EEE0;
+    border-radius: 18px;
+    padding: 18px 8px;
+    margin: 24px 0;
+    text-align: center;
+}
+
+.wd-stats div + div {
+    border-left: 1px solid #C6D5C0;
+}
+
+.wd-stats strong {
+    display: block;
+    font-size: 18px;
+}
+
+.wd-stats small {
+    font-size: 11px;
+    color: #587267;
+}
+
+.wd-features {
+    list-style: none;
+    padding: 0;
+    margin: 14px 0 24px;
+}
+
+.wd-features li {
+    font-size: 13px;
+    margin: 12px 0;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.wd-features i {
+    color: #174E3D;
+}
+
+.wd-download {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: #174E3D;
+    color: #D9FA80 !important;
+    text-decoration: none;
+    padding: 17px;
+    border-radius: 16px;
+    font-size: 15px;
+    font-weight: 700;
+    transition: .25s;
+}
+
+.wd-download:hover {
+    background: #23634D;
+    transform: translateY(-2px);
+}
+
+.wd-footer {
+    text-align: center;
+    font-size: 11px;
+    color: #587267;
+    margin-top: 14px;
+}
+
+.wd-install {
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 18px;
+    padding: 12px;
+    background: #E7EEE0;
+    border-radius: 12px;
+}
+
+.wd-install summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+@media(max-width:480px) {
+    .wd-inner {padding: 24px;}
+    .wd-logo {width: 70px; height: 70px;}
+    .wd-brand h2 {font-size: 27px;}
+}
+
+@media(prefers-reduced-motion:reduce) {
+    #wavelyDownloadModal[open] {animation:none;}
+    .wavely-available, .wd-download {transition:none;}
+}
+
+</style>
 </head>
 
 <body>
@@ -47,7 +260,7 @@
                 <li><a href="#mission">Our Mission</a></li>
                 <li></li>
                 <li><a href="#faq">FAQ</a></li>
-                <li><a href="https://github.com/shiv2207am/Wavely-Official/releases/download/v1.0.0/Wavely.apk" class="nav-download">Get the App ↗</a></li>
+                <li><a href="#download" data-wavely-download class="nav-download">Get the App ↗</a></li>
             </ul>
 
         </nav>
@@ -81,7 +294,7 @@
                     </p>
 
                     <div class="hero-buttons">
-                        <a href="https://github.com/shiv2207am/Wavely-Official/releases/download/v1.0.0/Wavely.apk" class="btn btn-primary">
+                        <a href="#download" data-wavely-download class="btn btn-primary">
                             Get Wavely ↗
                         </a>
 
@@ -585,7 +798,7 @@
                     <details class="faq-item">
                         <summary>What is Wavely?</summary>
                         <p>
-                            Wavely is an Android application under development
+                            Wavely is an Android application
                             focused on AI-powered Indian Sign Language
                             recognition, learning and communication.
                         </p>
@@ -655,14 +868,14 @@
                         </p>
 
                         <div style="margin-top:20px;">
-    <a href="https://github.com/shiv2207am/Wavely-Official/releases/download/v1.0.0/Wavely.apk" class="btn btn-primary">
+    <a href="#download" data-wavely-download class="btn btn-primary">
         Download APK &darr;
     </a>
     <p style="margin-top:12px;font-size:14px;">
         Version 1.0.0 | Android 7.0+ | Free Download
     </p>
 </div>
-<div class="download-status">
+<button type="button" class="download-status wavely-available" data-wavely-download>
                             <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;" aria-hidden="true">
     <path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.65-.38l-1.87 3.23a11.4 11.4 0 0 0-9.84 0L5.21 5.92a.38.38 0 0 0-.65.38L6.4 9.48A10.9 10.9 0 0 0 1 19h22a10.9 10.9 0 0 0-5.4-9.52zM7 16a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/>
 </svg>
@@ -671,7 +884,7 @@
                                 <small>Android application - v1.0.0</small>
                                 <strong>Available Now</strong>
                             </div>
-                        </div>
+                        </button>
 
                     </div>
 
@@ -731,7 +944,7 @@
                 <div class="footer-links">
                     <h3>Resources</h3>
                     <a href="#faq">FAQs</a>
-                    <a href="https://github.com/shiv2207am/Wavely-Official/releases/download/v1.0.0/Wavely.apk">Download App</a>
+                    <a href="#download" data-wavely-download>Download App</a>
                     <a href="#preview">App Preview</a>
                 </div>
 
@@ -753,6 +966,131 @@
 
     <script src="script.js"></script>
 
+<dialog id="wavelyDownloadModal" aria-labelledby="wdTitle">
+
+    <div class="wd-inner">
+
+        <button class="wd-close" type="button"
+            aria-label="Close download window"
+            onclick="document.getElementById('wavelyDownloadModal').close()">
+            &times;
+        </button>
+
+        <div class="wd-label">
+            OFFICIAL ANDROID RELEASE
+        </div>
+
+        <div class="wd-brand">
+
+            <img class="wd-logo"
+                src="assets/logo/wavely-transparent.svg"
+                alt="Wavely logo">
+
+            <div>
+                <h2 id="wdTitle">Wavely.</h2>
+                <p>Communication beyond words.</p>
+                <span class="wd-badge">Available Now</span>
+            </div>
+
+        </div>
+
+        <div class="wd-stats">
+            <div>
+                <strong>1.0.0</strong>
+                <small>Version</small>
+            </div>
+            <div>
+                <strong>7.0+</strong>
+                <small>Android</small>
+            </div>
+            <div>
+                <strong>Free</strong>
+                <small>Price</small>
+            </div>
+        </div>
+
+        <strong>Discover Wavely</strong>
+
+        <ul class="wd-features">
+            <li>
+                <i class="fa-solid fa-circle-check"></i>
+                Experimental A-Z sign recognition
+            </li>
+            <li>
+                <i class="fa-solid fa-circle-check"></i>
+                Interactive ISL learning
+            </li>
+            <li>
+                <i class="fa-solid fa-circle-check"></i>
+                Text &amp; voice to sign translation
+            </li>
+            <li>
+                <i class="fa-solid fa-circle-check"></i>
+                Signs library
+            </li>
+            <li>
+                <i class="fa-solid fa-circle-check"></i>
+                Live communication
+            </li>
+        </ul>
+
+        <a class="wd-download"
+           href="https://github.com/shiv2207am/Wavely-Official/releases/download/v1.0.0/Wavely.apk">
+            <i class="fa-solid fa-download"></i>
+            Download Wavely APK
+        </a>
+
+        <p class="wd-footer">
+            Official APK &bull; Android devices only
+        </p>
+
+        <details class="wd-install">
+            <summary>How to install?</summary>
+            <p>
+                1. Download Wavely.apk.<br>
+                2. Open the downloaded file.<br>
+                3. If prompted, allow installation from
+                your browser or file manager only if
+                you trust the source.<br>
+                4. Install and open Wavely.
+            </p>
+        </details>
+
+    </div>
+
+</dialog>
+
+<script>
+(function () {
+    const modal = document.getElementById(
+        'wavelyDownloadModal'
+    );
+
+    document.addEventListener('click', function (event) {
+        const trigger = event.target.closest(
+            '[data-wavely-download]'
+        );
+
+        if (!trigger) return;
+
+        event.preventDefault();
+
+        if (!modal.open) {
+            modal.showModal();
+        }
+    });
+
+    modal.addEventListener('click', function (event) {
+        if (event.target === modal) {
+            modal.close();
+        }
+    });
+
+    modal.addEventListener('close', function () {
+        document.body.style.overflow = '';
+    });
+})();
+</script>
 </body>
 </html>
 
